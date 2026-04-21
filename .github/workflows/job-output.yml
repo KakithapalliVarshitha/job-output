@@ -1,0 +1,24 @@
+name: Job Output Example
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      build_status: ${{ steps.set_status.outputs.status }}
+
+    steps:
+      - name: Set build status
+        id: set_status
+        run: echo "status=success" >> $GITHUB_OUTPUT
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read job output
+        run: echo "Build status is ${{ needs.build.outputs.build_status }}"
